@@ -36,7 +36,7 @@ For convenience, all role/setup/action/util module will be assigned to global sc
 * Guard: attack hostile creep, sorted by ThreatValue and range.
 * Invade: attack nearest hostile creep, sorted by ThreatValue.
 * Maintain: maintain ramparts so it will not decay to nil.
-* Repair: too complicated, simplify it later -.-;;
+* Repair: repair structures except rampart first, and then repair roads, and then repair ramparts
 * Travel: travel to destination.
 * Back: back to home room.
 * Reserve: reserve controller in target room.
