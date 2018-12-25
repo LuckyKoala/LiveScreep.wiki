@@ -25,8 +25,8 @@ For convenience, all role/setup/action/util module will be assigned to global sc
 * Build: build construction sites on the ground.
 * Drop: just drop energy on the ground.
 * Pickup: pickup energy on the ground, sorted by range.
-* Withdraw: hauler withdraw energy from non-empty source containers, filler/builder withdraw from storage, upgrader withdraw from nearby link or non-empty source containers
-* Put: harvester put energy to container assigned to source.
+* Withdraw: hauler withdraw energy from non-empty source containers, filler/builder withdraw from storage, upgrader withdraw from nearby link or non-empty source containers(Will try to maintain it)
+* Put: harvester try maintain source container first and then put energy to it
 * Store: store resource in storage.
 * PutToLink: harvester put energy to source link.
 * PutForUpgrade: put energy in controller container and it will be used by nearby upgrader.
