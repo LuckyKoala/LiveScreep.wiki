@@ -27,9 +27,10 @@ For convenience, all role/setup/action/util module will be assigned to global sc
 * Pickup: pickup energy on the ground, sorted by range.
 * Withdraw: hauler withdraw energy from non-empty source containers, filler/builder withdraw from storage, upgrader withdraw from nearby link or non-empty source containers(Will try to maintain it)
 * Put: harvester try maintain source container first and then put energy to it
-* Store: store resource in storage.
+* Help: transfer energy to builder
+* Store: store resource in storage or keeper if storage isn't present.
 * PutToLink: harvester put energy to source link.
-* PutForUpgrade: put energy in controller container and it will be used by nearby upgrader.
+* PutForUpgrade: put energy in controller container and it will be used by nearby upgrader. Or directly transfer energy to upgrader if according container isn't present
 * Upgrade: upgrade controller of course.
 * Dismantle: dismantle flagged structures, the flag associated is described in global.FlagUtil.
 * Fuel: fuel energy in towers.
@@ -80,9 +81,9 @@ Also you can check display related commands of room plan in next section.
 
 ### Room plan
 
-`cli('roomPlan',['on','roomName'])` will turn on room visual to render current room plan
-`cli('roomPlan',['off','roomName'])` will turn off room visual to render current room plan
-`cli('roomPlan',['reinit','roomName'])` will re-run Service.Construction.init();
+`cli('roomPlan on roomName])` will turn on room visual to render current room plan
+`cli('roomPlan off roomName'])` will turn off room visual to render current room plan
+`cli('roomPlan reinit roomName'])` will re-run Service.Construction.init();
 
 ### Reset
 
