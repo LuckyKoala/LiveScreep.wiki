@@ -1,5 +1,8 @@
 # Introduction
 
+> Place a yellow,red flag to run main loop of LiveScreep.
+> Remove this flag will pause main loop.
+
 Inspired by [Behaviour-Action Pattern for Screeps Game](https://github.com/Kaiaphas/screeps.behaviour-action-pattern)
 
 All creeps have a role, different role have different strategy on choosing next action.
