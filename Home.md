@@ -84,9 +84,9 @@ Also you can check display related commands of room plan in next section.
 
 ### Room plan
 
-`cli('roomPlan on roomName])` will turn on room visual to render current room plan
-`cli('roomPlan off roomName'])` will turn off room visual to render current room plan
-`cli('roomPlan reinit roomName'])` will re-run Service.Construction.init();
+`cli('roomPlan on roomName')` will turn on room visual to render current room plan
+`cli('roomPlan off roomName')` will turn off room visual to render current room plan
+`cli('roomPlan reinit roomName')` will re-run Service.Construction.init();
 
 ### Reset
 
