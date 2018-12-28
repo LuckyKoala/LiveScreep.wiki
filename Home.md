@@ -160,7 +160,7 @@ Also you can check display related commands of room plan in next section.
 
 `cli('reset')` will delete all entry in Memory
 
-# TODO
+# Todo List
 
 ## Room planner
 
@@ -181,14 +181,22 @@ Also you can check display related commands of room plan in next section.
 - [ ] add Role.Replacer which will move to target and inherit its memory and role, once replacer get those assets from target, the target will become Role.Recycler
 - [ ] pre-spawn replacer of dying worker
 
-## Task system
+## Tasks
 
 - [X] implement flag based task system
-- [ ] remote hauler put energy to link near exit
-- [ ] implement room score system which tells how the room be suitable for mining, claiming and raiding
+
+### More efficiency remote ming
+
 - [X] implement remote mining, include harvester, hauler and reserver
-- [ ] add road builder to remote mining task 
 - [X] add guardian to remote mining task
+- [ ] send guardian team on demand, introduce action.flee meanwhile
+- [ ] add road builder to remote mining task
+- [ ] remote hauler put energy to link near exit
+
+### Automation
+- [ ] implement room score system which tells how the room be suitable for mining, claiming and raiding
+
+### New task
 - [ ] implement outpost system, which send claimer to claim the room and pioneer to help build room up to RCL 3. And spawn in outpost should renew pioneer.
 
 ## Base passive defense
@@ -210,6 +218,10 @@ Also you can check display related commands of room plan in next section.
 - [ ] hauler should be aware of concrete type of resources now(mineral or energy), and related harvest action should be updated accordingly
 - [ ] auto place labs
 - [ ] mineral processing system (may include terminal service)
+
+## Market
+
+- [ ] make use of terminal
 
 ## Raiding party
 
