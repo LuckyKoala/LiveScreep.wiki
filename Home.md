@@ -1,19 +1,18 @@
 # Introduction
 
-> Place a yellow,red flag to run main loop of LiveScreep.
-> Remove this flag will pause main loop.
+> At least a yellow,red flag(aka flag of Task.Base, check Tasks section below) is required to run main loop of LiveScreep. Otherwise main loop will be paused.
 
 Inspired by [Behaviour-Action Pattern for Screeps Game](https://github.com/Kaiaphas/screeps.behaviour-action-pattern)
 
 All creeps have a role, different role have different strategy on choosing next action.
 
-All roles have two action stack which imply what this role will do once fulfill the requirment of actions.(Currently inStack for acquire energy and outStack for consume energy)
+Normally, roles have two action stack which imply what this role will do once fulfill the requirment of actions.(Currently inStack for acquire energy and outStack for consume energy)
 
-All actions have own targets set, it will move to target and do according action(Build, Repair, Withdraw etc.)
+And actions have their own targets set, it will move to target and do according action(Build, Repair, Withdraw etc.)
 
 All setups is pair with role, all the things about body parts and initial memory goes there.
 
-And all extension of prototype of game objects is located in extension.js.
+You can find all extension of prototype of game objects in extension.js.
 
 You can create config.override module to override some default options, this feature is still under experiment. 
 
@@ -21,31 +20,100 @@ Other utilize function set goes util and service modules.
 
 For convenience, all role/setup/action/util module will be assigned to global scope which is done in global.js.
 
+## Tasks
+
+> Task add setup of chosen role to spawn queue of chosen room and that room will schedule to spawn it.
+
+* Base(combine mining,spawning,building and upgrading)
+* Mining: enqueue harvesters and haulers
+* Spawning: enqueue fillers if storage present
+* Building: enqueue builders
+* Upgrading: enqueue keepers and upgraders
+* Defending: enqueue guardians
+* RemoteMining: enqueue remoteGuardian, reserver, remoteHarvester and remoteHauler
+
+## Roles
+
+    ========================================
+    harvest energy from source and haul it
+    ========================================
+
+    source ----------> container/ground --------> storage
+            harvester                    hauler
+                                        ----------------------> spawns/extensions
+                                         hauler(if no storage)
+                                         ----------------------> keeper
+                                         hauler(if no storage)
+                       link --------> spawns/extensions
+                             filler
+                            --------> StructureController
+                             upgrader
+
+    ========================================
+    if storage present, do this pattern
+    ========================================
+    storage --------> structures
+             builder
+            --------> spawns/extensions ------------> Creeps
+             filler                      spawnCreep
+            --------> towers -------------> RoomObjects
+             keeper           towerAction
+            --------> controllerContainer/upgrader ---------> StructureController
+             keeper                                 upgrader
+
+    ========================================
+    if no storage, fall back to this pattern
+    ========================================
+
+    keeper ----------> structures
+             builder
+           --------> towers -------------> RoomObjects
+                              towerAction
+           --------> controllerContainer/upgrader ---------> StructureController
+                                                    upgrader
+
+    so keeper redistribute energy from storage or self(if no storage yet, this creep will carry it directly) to towers/upgraders(its container if present)
+
 ## Actions
 
+### Mining
 * Harvest: mark source and harvest energy from source, if creep can't reach source, make it move towards source.
-* Fill: fill energy to spawns and extensions.
-* Build: build construction sites on the ground.
-* Drop: just drop energy on the ground.
 * Pickup: pickup energy on the ground, sorted by range.
+* Drop: just drop energy on the ground.(drop-mining)
+* Put: harvester try maintain source container first and then put energy to it(container-mining)
+* PutToLink: harvester put energy to source link.(link-mining)
 * Withdraw: hauler withdraw energy from non-empty source containers, filler/builder withdraw from storage, upgrader withdraw from nearby link or non-empty source containers(Will try to maintain it)
-* Put: harvester try maintain source container first and then put energy to it
-* Help: transfer energy to builder
 * Store: store resource in storage or keeper if storage isn't present.
-* PutToLink: harvester put energy to source link.
-* PutForUpgrade: put energy in controller container and it will be used by nearby upgrader. Or directly transfer energy to upgrader if according container isn't present
-* Upgrade: upgrade controller of course.
+
+### Spawning
+* Fill: fill energy to spawns and extensions.
+
+### Building
+* Build: build construction sites on the ground.
 * Dismantle: dismantle flagged structures, the flag associated is described in global.FlagUtil.
-* Fuel: fuel energy in towers.
-* Guard: attack hostile creep, sorted by ThreatValue and range.
-* Invade: attack nearest hostile creep, sorted by ThreatValue.
+* Help: transfer energy to builder
 * Maintain: maintain ramparts so it will not decay to nil.
 * Repair: repair structures except rampart first, and then repair roads, and then repair ramparts
+
+### Upgrading
+* PutForUpgrade: put energy in controller container and it will be used by nearby upgrader. Or directly transfer energy to upgrader if according container isn't present
+* Upgrade: upgrade controller of course.
+
+### Defending
+* Guard: attack hostile creep, sorted by ThreatValue and range.
+* Fuel: fuel energy in towers.
+
+### Multiroom control
 * Travel: travel to destination.
 * Back: back to home room.
 * Reserve: reserve controller in target room.
+
+### Special actions
 * Recycle: go to spawn and let spawn recycle self.
 * Heal: check if self is hurt, try heal self or set healing status to true(so remote creep will go back to homeRoom and get healed by tower)
+
+### Not fully implemented
+* Invade: attack nearest hostile creep, sorted by ThreatValue.
 
 ## Remote mining
 
@@ -104,7 +172,7 @@ Also you can check display related commands of room plan in next section.
 
 ## Optimize pathfinding and honour roads
 
-- [ ] optimize moveTo, like travelTo(bonzAI): add options to ignoreCreeps and repath if stuck
+- [X] optimize moveTo, like blindMoveTo(bonzAI): add options to ignoreCreeps and repath if stuck
 - [ ] reduce move part and optimize pathfinding once roads are completed
 
 ## Optimize spawning process of creep
@@ -119,7 +187,8 @@ Also you can check display related commands of room plan in next section.
 - [ ] remote hauler put energy to link near exit
 - [ ] implement room score system which tells how the room be suitable for mining, claiming and raiding
 - [X] implement remote mining, include harvester, hauler and reserver
-- [ ] add road builder and guardian to remote mining task
+- [ ] add road builder to remote mining task 
+- [X] add guardian to remote mining task
 - [ ] implement outpost system, which send claimer to claim the room and pioneer to help build room up to RCL 3. And spawn in outpost should renew pioneer.
 
 ## Base passive defense
