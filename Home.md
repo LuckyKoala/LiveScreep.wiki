@@ -214,8 +214,8 @@ Also you can check display related commands of room plan in next section.
 
 ## Mineral processing
 
-- [ ] auto place extractor
-- [ ] hauler should be aware of concrete type of resources now(mineral or energy), and related harvest action should be updated accordingly
+- [X] auto place extractor and nearby container
+- [X] hauler should be aware of concrete type of resources now(mineral or energy), and related harvest action should be updated accordingly
 - [ ] auto place labs
 - [ ] mineral processing system (may include terminal service)
 
