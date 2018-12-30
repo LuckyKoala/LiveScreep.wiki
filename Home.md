@@ -20,6 +20,16 @@ Other utilize function set goes util and service modules.
 
 For convenience, all role/setup/action/util module will be assigned to global scope which is done in global.js.
 
+# Getting started
+
+1. Select a fine room
+2. Place a task.base flag
+3. Check output in console, if it said 'Can not find startPos for dissi flower', then you may need to check roomPlan section below and do some roomPlan manual.
+4. If you want add remote mining room, place a task.remoteMining flag at room is enough to notify AI to schedule it.(Currently AI won't decline these request, so you may exhaust the spawn and even the entire room for spawning too many creeps doing remote mining. Normally, 2 remote mining rooms is suitable for RCL2 and above, 4 for RCL7 and 6 for RCL8)
+5. You can also place a task.outpost flag, AI will handle it when it reached RCL6.
+6. Observe and modify if you want!
+
+# Feature
 ## Tasks
 
 > Task add setup of chosen role to spawn queue of chosen room and that room will schedule to spawn it.
