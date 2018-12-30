@@ -23,6 +23,7 @@ For convenience, all role/setup/action/util module will be assigned to global sc
 ## Tasks
 
 > Task add setup of chosen role to spawn queue of chosen room and that room will schedule to spawn it.
+> How to activate these tasks? Please check 'Flag and task' section below.
 
 * Base(combine mining,spawning,building and upgrading)
 * Mining: enqueue harvesters and haulers
@@ -31,6 +32,7 @@ For convenience, all role/setup/action/util module will be assigned to global sc
 * Upgrading: enqueue keepers and upgraders
 * Defending: enqueue guardians
 * RemoteMining: enqueue remoteGuardian, reserver, remoteHarvester and remoteHauler
+* Outpost: enqueue scout, claimer and pioneer
 
 ## Roles
 
@@ -115,9 +117,23 @@ For convenience, all role/setup/action/util module will be assigned to global sc
 ### Not fully implemented
 * Invade: attack nearest hostile creep, sorted by ThreatValue.
 
-## Remote mining
+## Flag and task
 
-place a white-white flag at target room, LiveScreep will handle it as remote-mining room.
+### Outpost
+
+> FlagUtil.output.describe() will output the color and secondary color of output flag
+
+Place a outpost flag at target room, LiveScreep will handle it as outpost room.(NOTE: the spawn will be built at position of outpost flag)
+
+Normally, send a scout first if no vision of that room. And then send a claimer to claim the controller. When the controller has been claimed, sent two pioneer to build up a spawn.
+
+When spawn is built, convert task.outpost to task.base.
+
+### Remote mining
+
+> FlagUtil.remoteMining.describe() will output the color and secondary color of remoteMining flag
+
+Place a remoteMining flag at target room, LiveScreep will handle it as remote-mining room.
 
 Normally, send a guardian first if no vision of that room. Then send reserver if reservation.tickToEnd is lower than 1000.
 
