@@ -212,8 +212,8 @@ Also you can check display related commands of room plan in next section.
 ### Automation
 - [ ] implement room score system which tells how the room be suitable for mining, claiming and raiding
 
-### New task
-- [ ] implement outpost system, which send claimer to claim the room and pioneer to help build room up to RCL 3. And spawn in outpost should renew pioneer.
+### New task.outpost
+- [X] implement outpost system, which send claimer to claim the room and pioneer to help build room up to RCL 3. And spawn in outpost should renew pioneer.
 
 ## Base passive defense
 
