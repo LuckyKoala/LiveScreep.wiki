@@ -215,7 +215,8 @@ Also you can check display related commands of room plan in next section.
 
 - [X] implement remote mining, include harvester, hauler and reserver
 - [X] add guardian to remote mining task
-- [X] send guardian team on demand - [ ] introduce action.flee meanwhile
+- [X] send guardian team on demand
+- [ ] introduce action.flee meanwhile
 - [ ] add road builder to remote mining task
 - [ ] remote hauler put energy to link near exit
 
