@@ -94,7 +94,10 @@ For convenience, all role/setup/action/util module will be assigned to global sc
 * Drop: just drop energy on the ground.(drop-mining)
 * Put: harvester try maintain source container first and then put energy to it(container-mining)
 * PutToLink: harvester put energy to source link.(link-mining)
-* Withdraw: hauler withdraw energy from non-empty source containers, filler/builder withdraw from storage, upgrader withdraw from nearby link or non-empty source containers(Will try to maintain it)
+* FromTombstone
+* FromContainer
+* FromStorage
+* FromLink
 * Store: store resource in storage or keeper if storage isn't present.
 
 ### Spawning
@@ -114,15 +117,18 @@ For convenience, all role/setup/action/util module will be assigned to global sc
 ### Defending
 * Guard: attack hostile creep, sorted by ThreatValue and range.
 * Fuel: fuel energy in towers.
+* Fortify: fortify walls and ramparts.
 
 ### Multiroom control
 * Travel: travel to destination.
 * Back: back to home room.
 * Reserve: reserve controller in target room.
+* Claim: claim controller in target room.
 
 ### Special actions
 * Recycle: go to spawn and let spawn recycle self.
 * Heal: check if self is hurt, try heal self or set healing status to true(so remote creep will go back to homeRoom and get healed by tower)
+* Sign: sign controller with default text.
 
 ### Not fully implemented
 * Invade: attack nearest hostile creep, sorted by ThreatValue.
@@ -217,8 +223,8 @@ Also you can check display related commands of room plan in next section.
 - [X] add guardian to remote mining task
 - [X] send guardian team on demand
 - [ ] introduce action.flee meanwhile
-- [ ] add road builder to remote mining task
-- [ ] remote hauler put energy to link near exit
+- [X] add road builder to remote mining task
+- [X] remote hauler put energy to link near exit
 
 ### Automation
 - [ ] implement room score system which tells how the room be suitable for mining, claiming and raiding
