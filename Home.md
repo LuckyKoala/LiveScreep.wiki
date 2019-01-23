@@ -1,6 +1,6 @@
 # Introduction
 
-> At least a yellow,red flag(aka flag of Task.Base, check Tasks section below) is required to run main loop of LiveScreep. Otherwise main loop will be paused.
+> At least a flag of Task.Base(check Tasks section below) is required to run main loop of LiveScreep. Otherwise main loop will be paused.
 
 Inspired by [Behaviour-Action Pattern for Screeps Game](https://github.com/Kaiaphas/screeps.behaviour-action-pattern)
 
@@ -174,7 +174,7 @@ positions themselve is a array contain x and y coordinates, e.g [1,1] means x=1,
 
 ### Manual plan
 
-> By default, LiveScreep will try to use dissi flower layout automatically, but you can also manual plan some structures if it failed to find a suitable place or you want to try it yourself.
+> By default, LiveScreep will try to use bunker layout automatically, but you can also manual plan some structures if it failed to find a suitable place or you want to try it yourself.
 
 `Game.rooms['sim'].layout[STRUCTURE_EXTENSION].push([1,1])` will schedule a extension to place at 1,1 in room named 'sim'
 
@@ -194,76 +194,4 @@ Also you can check display related commands of room plan in next section.
 
 # Todo List
 
-## Room planner
-
-- [X] implement Dissi Flower layout, which contains 60 extensions, 4 towers and 1 link
-- [X] auto place links near sources
-- [X] auto place link near controller
-- [ ] auto place link near exit
-- [ ] more flexible extension layout
-
-## Optimize pathfinding and honour roads
-
-- [X] optimize moveTo, like blindMoveTo(bonzAI): add options to ignoreCreeps and repath if stuck
-- [ ] reduce move part and optimize pathfinding once roads are completed
-
-## Optimize spawning process of creep
-
-- [X] Skip executing role function if creep is still spawning
-- [ ] add Role.Replacer which will move to target and inherit its memory and role, once replacer get those assets from target, the target will become Role.Recycler
-- [ ] pre-spawn replacer of dying worker
-
-## Tasks
-
-- [X] implement flag based task system
-
-### More efficiency remote ming
-
-- [X] implement remote mining, include harvester, hauler and reserver
-- [X] add guardian to remote mining task
-- [X] send guardian team on demand
-- [ ] introduce action.flee meanwhile
-- [X] add road builder to remote mining task
-- [X] remote hauler put energy to link near exit
-
-### Automation
-- [ ] implement room score system which tells how the room be suitable for mining, claiming and raiding
-
-### New task.outpost
-- [X] implement outpost system, which send claimer to claim the room and pioneer to help build room up to RCL 3. And spawn in outpost should renew pioneer.
-
-## Base passive defense
-
-- [ ] auto place walls and ramparts
-
-## Active defense
-
-- [X] guardian respect ramparts
-- [ ] tower only attack hostile creeps if necessary, aka it should try to avoid being drained by hostile creep
-
-## More robust room planner
-
-- [X] check integrity of structures and rebuild if necessary
-
-## Mineral processing
-
-- [X] auto place extractor and nearby container
-- [X] hauler should be aware of concrete type of resources now(mineral or energy), and related harvest action should be updated accordingly
-- [ ] auto place labs
-- [ ] mineral processing system (may include terminal service)
-
-## Market
-
-- [ ] make use of terminal
-
-## Raiding party
-
-- [ ] tower-draining for zombie room
-- [ ] room-siege for other room
-
-## Others
-
-- [ ] Assign a role depends on its body part if role of creep is undefined
-- [ ] Optimize Action.Pickup, only for source drop by harvester(let hauler do it) and by recycler(let ant do it), so the pos is fixed, make use of it.
-- [X] Simplify logic in Action.Withdraw and Action.Put
-- [ ] Make use of Creep.pull and Creep.accept, e.g remove MOVE part from Fixed Worker
+Check cards in [Projects](https://github.com/LuckyKoala/LiveScreep/projects).
