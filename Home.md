@@ -61,8 +61,8 @@ For convenience, all role/setup/action/util module will be assigned to global sc
                                          hauler(if no storage)
                                          ----------------------> keeper
                                          hauler(if no storage)
-                       link --------> spawns/extensions
-                             filler
+                       link --------> storage/terminal
+                             keeper
                             --------> StructureController
                              upgrader
 
@@ -74,7 +74,7 @@ For convenience, all role/setup/action/util module will be assigned to global sc
             --------> spawns/extensions ------------> Creeps
              filler                      spawnCreep
             --------> towers -------------> RoomObjects
-             keeper           towerAction
+             filler           towerAction
             --------> controllerContainer/upgrader ---------> StructureController
              keeper                                 upgrader
 
@@ -99,11 +99,18 @@ For convenience, all role/setup/action/util module will be assigned to global sc
 * Drop: just drop energy on the ground.(drop-mining)
 * Put: harvester try maintain source container first and then put energy to it(container-mining)
 * PutToLink: harvester put energy to source link.(link-mining)
+
+### Resource management
+
 * FromTombstone
 * FromContainer
 * FromStorage
+* FromTerminal
 * FromLink
-* Store: store resource in storage or keeper if storage isn't present.
+* PutToTerminal
+* PutToStorage
+* PutToKeeper
+* PutToStorage
 
 ### Spawning
 * Fill: fill energy to spawns and extensions.
