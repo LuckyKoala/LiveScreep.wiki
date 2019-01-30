@@ -174,17 +174,24 @@ Basically, all related 'plan' is stored under Memory.rooms['roomName'].layout.
 Layout data format is like:
 
 ```
-layout = {};
-layout[STRUCTURE_EXTENSION] = [];
-layout[STRUCTURE_TOWER] = [];
-// etc.
+layout = {
+    'init': false,
+    [STRUCTURE_EXTENSION]: [],
+    [STRUCTURE_SPAWN]: [],
+    // etc.
+};
+
 ```
 
 so the key of entry is structure type, the value of it is a array contains positions that should be placed when possible.
 
 positions themselve is a array contain x and y coordinates, e.g [1,1] means x=1, y=1
 
-### Manual plan
+### Room planner
+
+Use `cli('roomPlan on roomName')` to open room planner, it will show current room plan. You can place a newly anchor flag or move saved anchor flag to change the plan.
+
+When you finish the room plan, use `cli('roomPlan off roomName)` to close room planner.
 
 > By default, LiveScreep will try to use bunker layout automatically, but you can also manual plan some structures if it failed to find a suitable place or you want to try it yourself.
 
@@ -193,12 +200,6 @@ positions themselve is a array contain x and y coordinates, e.g [1,1] means x=1,
 Also you can check display related commands of room plan in next section.
 
 ## Commands
-
-### Room plan
-
-`cli('roomPlan on roomName')` will turn on room visual to render current room plan
-`cli('roomPlan off roomName')` will turn off room visual to render current room plan
-`cli('roomPlan reinit roomName')` will re-run Service.Construction.init();
 
 ### Reset
 
